@@ -26,6 +26,15 @@
                 <Button Content="New search" Command="{Binding NewSearchCommand}" Margin="0,0,8,0"/>
                 <Button Content="Open…" Command="{Binding LoadSearchCommand}" Margin="0,0,8,0"/>
                 <Button Content="Save search" Command="{Binding SaveSearchCommand}" Margin="0,0,8,0"/>
+                <Button Command="{Binding OpenDonationPageCommand}" Margin="0,0,8,0"
+                        AutomationProperties.Name="Buy Me a Coffee"
+                        ToolTip="Open Buy Me a Coffee in your browser to support XtraSearch">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="♡" FontSize="16" Foreground="#78CFFE" Margin="0,0,6,0"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Text="Buy Me a Coffee" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
                 <Button x:Name="UpdatesButton" Content="Check for updates" Click="OnCheckForUpdates"
                         Margin="0,0,8,0"/>
                 <Button Content="Help" Command="{Binding HelpCommand}" ToolTip="Open the search guide" Padding="13,8"/>

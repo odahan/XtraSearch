@@ -401,6 +401,10 @@ public partial class MainViewModel : ObservableObject
         if (!choices.Any(choice => choice.Value == mode)) choices.Add(new SearchModeChoice(mode, mode));
     }
 
+    /// <summary>Opens the project's support page in the default browser.</summary>
+    [RelayCommand]
+    private void OpenDonationPage() => ShellOpen("https://buymeacoffee.com/knhsynths");
+
     /// <summary>Extracts the current guide beside the executable and opens it in the default browser.</summary>
     [RelayCommand]
     private void Help()

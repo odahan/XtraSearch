@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>XtraSearch</AssemblyName>
     <ApplicationIcon>Assets/XtraSearch.ico</ApplicationIcon>
-    <Version>1.0.6</Version>
+    <Version>1.0.7</Version>
     <RootNamespace>XtraSearch</RootNamespace>
     <UseSharedCompilation>false</UseSharedCompilation>
   </PropertyGroup>
