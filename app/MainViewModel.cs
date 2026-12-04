@@ -26,6 +26,11 @@ public partial class MainViewModel : ObservableObject
     private CancellationTokenSource? cancellation;
     private CancellationTokenSource? previewCancellation;
 
+    /// <summary>Gets the version of the running XtraSearch assembly for the main window header.</summary>
+    public string AppVersion { get; } = typeof(MainViewModel).Assembly.GetName().Version is { } version
+        ? version.ToString(version.Revision > 0 ? 4 : 3)
+        : string.Empty;
+
     public ObservableCollection<SearchResult> Results { get; } = [];
     public ObservableCollection<string> FileNameHistory => history.FileNames;
     public ObservableCollection<string> ContentHistory => history.Contents;

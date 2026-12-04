@@ -18,7 +18,9 @@
                     <TextBlock Text="⌕" Foreground="#6AD1FF" FontSize="34" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-5,0,0"/>
                 </Border>
                 <StackPanel>
-                    <TextBlock Text="XtraSearch" FontSize="24" FontWeight="SemiBold"/>
+                    <TextBlock FontSize="24" FontWeight="SemiBold"><Run Text="XtraSearch"/><Run
+                        Text="{Binding AppVersion, Mode=OneWay, StringFormat='  v{0}'}"
+                        FontSize="12" FontWeight="Normal" Foreground="#A8B7CB"/></TextBlock>
                     <TextBlock Text="Find files. Search deeper." Foreground="#899BB3" FontSize="12"/>
                 </StackPanel>
             </StackPanel>
