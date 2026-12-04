@@ -10,6 +10,12 @@ namespace XtraSearch;
 /// <summary>Starts the desktop application and its deterministic verification mode.</summary>
 public partial class App : Application
 {
+    private readonly bool applyingUpdate;
+
+    public App() : this(false) { }
+
+    internal App(bool applyingUpdate) => this.applyingUpdate = applyingUpdate;
+
     public static RoutedCommand PasteFromMenu { get; } = new(nameof(PasteFromMenu), typeof(App));
 
     private void CanPasteFromMenu(object sender, CanExecuteRoutedEventArgs e)
@@ -39,6 +45,14 @@ public partial class App : Application
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        if (applyingUpdate)
+        {
+            var update = new UpdateDialog(new UpdateViewModel());
+            MainWindow = update;
+            await update.ApplyAsync();
+            return;
+        }
+
         if (e.Args.Contains("--self-test"))
         {
             try { await SearchVerification.RunAsync(); Shutdown(0); }

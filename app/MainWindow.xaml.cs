@@ -18,6 +18,7 @@ public partial class MainWindow : Window
     private int frames;
     private double searchThreadsHeight = 160;
     private readonly MainViewModel viewModel = new();
+    private readonly CancellationTokenSource updateLifetime = new();
 
     public MainWindow(string? screenshot = null)
     {
@@ -26,6 +27,7 @@ public partial class MainWindow : Window
         DataContext = viewModel;
         if (screenshot != null)
         {
+            UpdatesButton.Visibility = Visibility.Collapsed;
             ShowActivated = false;
             ShowInTaskbar = false;
             SourceInitialized += (_, _) =>
@@ -37,8 +39,52 @@ public partial class MainWindow : Window
             };
             Loaded += (_, _) => StartCapture();
         }
-        else SourceInitialized += (_, _) => EnableDarkTitleBar(this);
-        Closed += (_, _) => viewModel.Shutdown();
+        else
+        {
+            SourceInitialized += (_, _) => EnableDarkTitleBar(this);
+            ContentRendered += OnFirstContentRendered;
+        }
+        Closed += (_, _) =>
+        {
+            updateLifetime.Cancel();
+            updateLifetime.Dispose();
+            viewModel.Shutdown();
+        };
+    }
+
+    private async void OnFirstContentRendered(object? sender, EventArgs e)
+    {
+        ContentRendered -= OnFirstContentRendered;
+        await CheckForUpdatesAsync(manual: false);
+    }
+
+    private async void OnCheckForUpdates(object sender, RoutedEventArgs e) =>
+        await CheckForUpdatesAsync(manual: true);
+
+    /// <summary>Serializes startup and manual checks and owns the update dialog.</summary>
+    private async Task CheckForUpdatesAsync(bool manual)
+    {
+        UpdatesButton.IsEnabled = false;
+        var lifetime = updateLifetime.Token;
+        try
+        {
+            var model = new UpdateViewModel(() => Dispatcher.Invoke(() => !viewModel.IsSearching));
+            if (!manual && !await model.CheckAsync(manual: false, lifetime))
+                return;
+            if (lifetime.IsCancellationRequested)
+                return;
+
+            var dialog = new UpdateDialog(model) { Owner = this, ShowInTaskbar = false };
+            if (manual)
+                dialog.CheckOnLoad();
+            if (dialog.ShowDialog() == true)
+                Application.Current.Shutdown();
+        }
+        finally
+        {
+            if (!lifetime.IsCancellationRequested)
+                UpdatesButton.IsEnabled = true;
+        }
     }
 
     /// <summary>Applies the application theme to a window's native title bar.</summary>

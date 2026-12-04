@@ -3,11 +3,12 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net11.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <StartupObject>XtraSearch.Program</StartupObject>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>XtraSearch</AssemblyName>
     <ApplicationIcon>Assets/XtraSearch.ico</ApplicationIcon>
-    <Version>1.0.5</Version>
+    <Version>1.0.6</Version>
     <RootNamespace>XtraSearch</RootNamespace>
     <UseSharedCompilation>false</UseSharedCompilation>
   </PropertyGroup>
@@ -15,6 +16,7 @@
     <Resource Include="Assets/XtraSearch.ico" />
     <EmbeddedResource Include="../Docs/XtraSearchGuide.html" LogicalName="XtraSearchGuide.html" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="OD.GitHubUpdater" Version="1.0.1" />
     <PackageReference Include="PdfPig" Version="0.1.15" />
   </ItemGroup>
 </Project>

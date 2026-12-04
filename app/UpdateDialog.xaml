@@ -1,0 +1,39 @@
+<Window x:Class="XtraSearch.UpdateDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Software update" Background="{StaticResource Surface}" Foreground="#E2E8F0"
+        Width="480" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility"/>
+    </Window.Resources>
+    <StackPanel Margin="22">
+        <TextBlock Text="XtraSearch update" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12"/>
+        <TextBlock Text="{Binding Status}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        <TextBlock Text="{Binding VersionDetails}" Foreground="#A8B7CB" TextWrapping="Wrap" Margin="0,8,0,0"
+                   Visibility="{Binding HasOffer, Converter={StaticResource BooleanToVisibility}}"/>
+        <ProgressBar Height="8" Margin="0,16,0,0" Minimum="0" Maximum="100"
+                     Value="{Binding PercentDownloaded, Mode=OneWay}" IsIndeterminate="{Binding IsIndeterminate}"
+                     Foreground="#41B9F4" Background="#263245" AutomationProperties.Name="Update progress"
+                     Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibility}}"/>
+        <DockPanel Margin="0,20,0,0" LastChildFill="False">
+            <Button DockPanel.Dock="Left" Content="Release notes" Command="{Binding OpenReleaseNotesCommand}"
+                    Visibility="{Binding HasOffer, Converter={StaticResource BooleanToVisibility}}"/>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="{Binding DismissLabel}" Click="OnDismiss" IsEnabled="{Binding CanDismiss}"/>
+                <Button Content="Install and restart" Click="OnInstall" Margin="8,0,0,0"
+                        Background="#1684C1" BorderBrush="#35A4DA">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                            <Setter Property="Visibility" Value="{Binding HasOffer, Converter={StaticResource BooleanToVisibility}}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </StackPanel>
+        </DockPanel>
+    </StackPanel>
+</Window>

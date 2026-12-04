@@ -26,6 +26,8 @@
                 <Button Content="New search" Command="{Binding NewSearchCommand}" Margin="0,0,8,0"/>
                 <Button Content="Open…" Command="{Binding LoadSearchCommand}" Margin="0,0,8,0"/>
                 <Button Content="Save search" Command="{Binding SaveSearchCommand}" Margin="0,0,8,0"/>
+                <Button x:Name="UpdatesButton" Content="Check for updates" Click="OnCheckForUpdates"
+                        Margin="0,0,8,0"/>
                 <Button Content="Help" Command="{Binding HelpCommand}" ToolTip="Open the search guide" Padding="13,8"/>
             </StackPanel>
         </DockPanel>
